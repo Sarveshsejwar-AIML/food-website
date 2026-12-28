@@ -10,6 +10,22 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#home" class="logo">Tasty Bites</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reservations">Reservations</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch colour theme">Dark mode</button>
+        <button id="cart-button" class="icon-btn cart-btn" type="button" aria-label="Open your order">Order (<span id="cart-count">0</span>)</button>
+      </div>
     </div>
   </header>
   <main id="main">
@@ -20,6 +36,20 @@
         <p class="lead">Comfort food with a modern twist, cooked from scratch every single day by people who love to feed people.</p>
         <a class="btn" href="#menu">View our menu</a>
         <a class="btn btn-outline" href="#reservations">Book a table</a>
+      </div>
+    </section>
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div>
+          <h2>Our story</h2>
+          <p>Tasty Bites started as a tiny street stall in 2015. Today we are a neighbourhood kitchen serving hungry friends, families and colleagues.</p>
+          <p>We buy from local farms, bake our bread every morning and never use anything we would not feed our own family.</p>
+        </div>
+        <ul class="facts">
+          <li><strong>10+</strong> years cooking</li>
+          <li><strong>25</strong> local suppliers</li>
+          <li><strong>100%</strong> made from scratch</li>
+        </ul>
       </div>
     </section>
   </main>
