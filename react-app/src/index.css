@@ -212,3 +212,42 @@ section {
   cursor: pointer;
   text-decoration: underline;
 }
+
+.reservation {
+  background: var(--bg-alt);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.reservation label {
+  display: block;
+  margin: 0.9rem 0 0.3rem;
+  font-weight: 600;
+}
+
+.reservation input,
+.reservation textarea {
+  width: 100%;
+  padding: 0.6em 0.8em;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.reservation .btn {
+  margin-top: 1.2rem;
+}
+
+.error-text {
+  color: #c92a2a;
+  font-size: 0.9rem;
+  margin: 0.2rem 0 0;
+}
+
+.success-text {
+  color: #2b8a3e;
+  font-weight: 600;
+  margin-top: 1rem;
+}
