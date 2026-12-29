@@ -1,10 +1,20 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { api } from '../api.js';
 import { categories, menu } from '../data/menu.js';
 import MenuItem from './MenuItem.jsx';
 
 export default function MenuList() {
   const [category, setCategory] = useState('all');
-  const visible = category === 'all' ? menu : menu.filter((item) => item.category === category);
+  const [dishes, setDishes] = useState(menu);
+
+  useEffect(() => {
+    // If the backend is unreachable, the built-in menu stays on screen.
+    api('/menu')
+      .then((data) => Array.isArray(data) && setDishes(data))
+      .catch(() => {});
+  }, []);
+
+  const visible = category === 'all' ? dishes : dishes.filter((item) => item.category === category);
 
   return (
     <section id="menu" aria-labelledby="menu-title">
