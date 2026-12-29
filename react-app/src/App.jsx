@@ -4,6 +4,7 @@ import MenuList from './components/MenuList.jsx';
 import { CartProvider } from './context/CartContext.jsx';
 import Cart from './components/Cart.jsx';
 import ReservationForm from './components/ReservationForm.jsx';
+import Testimonials from './components/Testimonials.jsx';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         </section>
         <MenuList />
         <ReservationForm />
+        <Testimonials />
       </main>
       <Footer />
     </CartProvider>
