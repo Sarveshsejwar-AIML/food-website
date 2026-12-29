@@ -289,3 +289,35 @@ section {
 .dot.active {
   background: var(--brand);
 }
+
+[data-theme='dark'] {
+  --bg: #17120e;
+  --bg-alt: #1f1812;
+  --card: #261d16;
+  --text: #f6ece2;
+  --muted: #c4b2a1;
+  --border: #3a2d23;
+}
+
+.theme-toggle {
+  background: var(--bg-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4em 0.9em;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .main-nav {
+    display: none;
+  }
+  .cart-panel {
+    width: 260px;
+  }
+}
