@@ -187,6 +187,31 @@ function initCart() {
 }
 
 
+// Day 21: testimonials slider with auto-play
+function initSlider() {
+  var slides = document.querySelectorAll('.slide');
+  if (!slides.length) return;
+  var index = 0;
+  var timer = null;
+  function show(n) {
+    index = (n + slides.length) % slides.length;
+    slides.forEach(function (slide, i) {
+      slide.classList.toggle('active', i === index);
+    });
+  }
+  function restart() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(function () { show(index + 1); }, 6000);
+  }
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  if (prev) prev.addEventListener('click', function () { show(index - 1); restart(); });
+  if (next) next.addEventListener('click', function () { show(index + 1); restart(); });
+  show(0);
+  restart();
+}
+
+
 document.addEventListener("DOMContentLoaded", function () {
   initNav();
   initMenuFilter();
@@ -194,4 +219,5 @@ document.addEventListener("DOMContentLoaded", function () {
   initReservation();
   initTheme();
   initCart();
+  initSlider();
 });
