@@ -70,8 +70,39 @@ function initScroll() {
 }
 
 
+// Day 18: reservation form validation
+function initReservation() {
+  var form = document.getElementById('reservation-form');
+  if (!form) return;
+  var message = document.getElementById('form-message');
+  var dateInput = form.elements['date'];
+  if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = form.elements['name'].value.trim();
+    var email = form.elements['email'].value.trim();
+    var date = form.elements['date'].value;
+    var guests = parseInt(form.elements['guests'].value, 10);
+    var errors = [];
+    if (name.length < 2) errors.push('Please enter your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Please enter a valid email.');
+    if (!date) errors.push('Please choose a date.');
+    if (isNaN(guests) || guests < 1 || guests > 12) errors.push('Guests must be between 1 and 12.');
+    if (errors.length) {
+      message.className = 'form-message error';
+      message.textContent = errors.join(' ');
+      return;
+    }
+    message.className = 'form-message success';
+    message.textContent = 'Thank you, ' + name + '! We received your request for ' + guests + ' guest(s) on ' + date + '.';
+    form.reset();
+  });
+}
+
+
 document.addEventListener("DOMContentLoaded", function () {
   initNav();
   initMenuFilter();
   initScroll();
+  initReservation();
 });
