@@ -115,6 +115,31 @@
         </div>
       </div>
     </section>
+    <section id="reservations" class="section section-alt">
+      <div class="container narrow">
+        <h2>Reserve a table</h2>
+        <form id="reservation-form" novalidate>
+          <label for="res-name">Name</label>
+          <input id="res-name" name="name" type="text" autocomplete="name" required>
+          <label for="res-email">Email</label>
+          <input id="res-email" name="email" type="email" autocomplete="email" required>
+          <div class="form-row">
+            <div>
+              <label for="res-date">Date</label>
+              <input id="res-date" name="date" type="date" required>
+            </div>
+            <div>
+              <label for="res-guests">Guests</label>
+              <input id="res-guests" name="guests" type="number" min="1" max="12" value="2" required>
+            </div>
+          </div>
+          <label for="res-notes">Notes (optional)</label>
+          <textarea id="res-notes" name="notes" rows="3"></textarea>
+          <button type="submit" class="btn">Request table</button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="container">
