@@ -251,3 +251,41 @@ section {
   font-weight: 600;
   margin-top: 1rem;
 }
+
+.testimonials blockquote {
+  margin: 0;
+  padding: 1.8rem;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1.1rem;
+}
+
+.testimonials cite {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: var(--border);
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--brand);
+}
