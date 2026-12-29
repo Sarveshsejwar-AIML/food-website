@@ -5,11 +5,13 @@ import { CartProvider } from './context/CartContext.jsx';
 import Cart from './components/Cart.jsx';
 import ReservationForm from './components/ReservationForm.jsx';
 import Testimonials from './components/Testimonials.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
 
 export default function App() {
   return (
     <CartProvider>
       <Header>
+        <ThemeToggle />
         <Cart />
       </Header>
       <main id="top" className="container">
