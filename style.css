@@ -204,3 +204,71 @@ svg {
   text-decoration: none;
   font-weight: 500;
 }
+
+/* Hero and about (day 10) */
+.hero {
+  padding: 6rem 0 5rem;
+  text-align: center;
+  background: linear-gradient(135deg, #ffe8d1 0%, #ffd2b0 100%);
+  color: #2b2118;
+}
+
+[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, #3a2314 0%, #2a1a10 100%);
+  color: #f6ece2;
+}
+
+.hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.hero .lead {
+  max-width: 620px;
+  margin: 0 auto 2rem;
+  font-size: 1.2rem;
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-intro {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.facts li {
+  padding: 0.5rem 0;
+  color: var(--muted);
+}
+
+.facts strong {
+  display: block;
+  font-size: 1.8rem;
+  color: var(--brand);
+}
