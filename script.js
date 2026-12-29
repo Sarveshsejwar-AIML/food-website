@@ -1,0 +1,25 @@
+// Tasty Bites - site behaviour
+"use strict";
+
+
+// Day 15: mobile navigation toggle
+function initNav() {
+  var toggle = document.getElementById('nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (event) {
+    if (event.target.tagName === 'A') {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  initNav();
+});
