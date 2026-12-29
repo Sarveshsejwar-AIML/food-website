@@ -127,10 +127,71 @@ function initTheme() {
 }
 
 
+// Day 20: simple order cart stored in localStorage
+function initCart() {
+  var countEl = document.getElementById('cart-count');
+  var panel = document.getElementById('cart-panel');
+  var listEl = document.getElementById('cart-items');
+  var totalEl = document.getElementById('cart-total');
+  var openButton = document.getElementById('cart-button');
+  var clearButton = document.getElementById('cart-clear');
+  var addButtons = document.querySelectorAll('.add-btn');
+  if (!countEl || !panel) return;
+  var items = [];
+  try { items = JSON.parse(localStorage.getItem('tb-cart') || '[]'); } catch (e) { items = []; }
+  function save() {
+    try { localStorage.setItem('tb-cart', JSON.stringify(items)); } catch (e) { /* ignore */ }
+  }
+  function render() {
+    countEl.textContent = String(items.length);
+    listEl.innerHTML = '';
+    var total = 0;
+    items.forEach(function (item) {
+      total += item.price;
+      var li = document.createElement('li');
+      var name = document.createElement('span');
+      name.textContent = item.name;
+      var price = document.createElement('span');
+      price.textContent = '$' + item.price.toFixed(2);
+      li.appendChild(name);
+      li.appendChild(price);
+      listEl.appendChild(li);
+    });
+    totalEl.textContent = total.toFixed(2);
+  }
+  addButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      items.push({
+        name: button.getAttribute('data-name'),
+        price: parseFloat(button.getAttribute('data-price')),
+      });
+      save();
+      render();
+      panel.hidden = false;
+    });
+  });
+  if (openButton) {
+    openButton.addEventListener('click', function () {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+  if (clearButton) {
+    clearButton.addEventListener('click', function () {
+      items = [];
+      save();
+      render();
+    });
+  }
+  render();
+}
+
+
 document.addEventListener("DOMContentLoaded", function () {
   initNav();
   initMenuFilter();
   initScroll();
   initReservation();
   initTheme();
+  initCart();
 });
