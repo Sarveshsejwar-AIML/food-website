@@ -452,3 +452,94 @@ form .btn {
 .form-message.success {
   color: #2b8a3e;
 }
+
+/* Testimonials, footer and back-to-top (day 13) */
+.slider {
+  position: relative;
+  min-height: 150px;
+}
+
+.slide {
+  display: none;
+  margin: 0;
+  padding: 2rem;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 1.15rem;
+}
+
+.slide.active {
+  display: block;
+  animation: fade 0.5s ease;
+}
+
+.slide cite {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.slider-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.site-footer {
+  background: #2b2118;
+  color: #f6ece2;
+  padding: 3rem 0 1.5rem;
+}
+
+.site-footer a {
+  color: #ffb98a;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #4a3a2c;
+  font-size: 0.9rem;
+}
+
+.back-to-top {
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
