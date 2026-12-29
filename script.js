@@ -40,7 +40,38 @@ function initMenuFilter() {
 }
 
 
+// Day 17: highlight the active section link and back-to-top button
+function initScroll() {
+  var links = document.querySelectorAll('.site-nav a[href^="#"]');
+  var topButton = document.getElementById('back-to-top');
+  var sections = [];
+  links.forEach(function (link) {
+    var target = document.querySelector(link.getAttribute('href'));
+    if (target) sections.push({ link: link, el: target });
+  });
+  function onScroll() {
+    var y = window.scrollY + 120;
+    var current = null;
+    sections.forEach(function (s) {
+      if (s.el.offsetTop <= y) current = s;
+    });
+    sections.forEach(function (s) {
+      s.link.classList.toggle('active', s === current);
+    });
+    if (topButton) topButton.classList.toggle('visible', window.scrollY > 400);
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+  if (topButton) {
+    topButton.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+}
+
+
 document.addEventListener("DOMContentLoaded", function () {
   initNav();
   initMenuFilter();
+  initScroll();
 });
