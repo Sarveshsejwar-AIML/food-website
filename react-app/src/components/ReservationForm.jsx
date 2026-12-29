@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { api } from '../api.js';
 
 const EMPTY = { name: '', email: '', date: '', guests: 2, notes: '' };
 
@@ -16,13 +17,15 @@ export default function ReservationForm() {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [confirmation, setConfirmation] = useState('');
+  const [failure, setFailure] = useState('');
+  const [sending, setSending] = useState(false);
 
   function handleChange(event) {
     const { name, value } = event.target;
     setValues((prev) => ({ ...prev, [name]: value }));
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const found = validate(values);
     setErrors(found);
@@ -30,8 +33,18 @@ export default function ReservationForm() {
       setConfirmation('');
       return;
     }
-    setConfirmation('Thank you, ' + values.name.trim() + '! We received your request for ' + values.guests + ' guest(s) on ' + values.date + '.');
-    setValues(EMPTY);
+    setConfirmation('');
+    setFailure('');
+    setSending(true);
+    try {
+      await api('/reservations', values);
+      setConfirmation('Thank you, ' + values.name.trim() + '! We received your request for ' + values.guests + ' guest(s) on ' + values.date + '.');
+      setValues(EMPTY);
+    } catch {
+      setFailure('Could not send your request. Please try again.');
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -57,7 +70,10 @@ export default function ReservationForm() {
         <label htmlFor="notes">Notes (optional)</label>
         <textarea id="notes" name="notes" rows="3" value={values.notes} onChange={handleChange} />
 
-        <button type="submit" className="btn">Request table</button>
+        <button type="submit" className="btn" disabled={sending}>
+          {sending ? 'Sending...' : 'Request table'}
+        </button>
+        {failure && <p className="error-text" role="alert">{failure}</p>}
         {confirmation && <p className="success-text" role="status">{confirmation}</p>}
       </form>
     </section>
