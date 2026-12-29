@@ -543,3 +543,89 @@ form .btn {
   opacity: 1;
   pointer-events: auto;
 }
+
+/* Responsive layout, contact page and print (day 14) */
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+}
+
+.contact-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.lead-dark {
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.not-found {
+  text-align: center;
+  padding: 7rem 0;
+}
+
+.not-found h1 {
+  font-size: 5rem;
+  color: var(--brand);
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .site-nav {
+    display: none;
+    order: 5;
+    width: 100%;
+  }
+
+  .site-nav.open {
+    display: block;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.5rem 0 1rem;
+  }
+
+  .hero {
+    padding: 4rem 0 3.5rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  .site-header,
+  .back-to-top,
+  .cart-panel,
+  .filters {
+    display: none !important;
+  }
+}
