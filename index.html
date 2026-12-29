@@ -52,6 +52,56 @@
         </ul>
       </div>
     </section>
+    <section id="menu" class="section section-alt">
+      <div class="container">
+        <h2>Our menu</h2>
+        <p class="section-intro">Pick a category or browse everything. Add dishes to build your order.</p>
+        <div class="filters" role="group" aria-label="Filter menu">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="starters">Starters</button>
+          <button type="button" class="filter-btn" data-filter="mains">Mains</button>
+          <button type="button" class="filter-btn" data-filter="desserts">Desserts</button>
+        </div>
+        <div class="menu-grid">
+          <article class="card" data-category="starters">
+            <h3>Crispy Spring Rolls</h3>
+            <p>Vegetable rolls with sweet chilli dip.</p>
+            <div class="card-foot"><span class="price">$6.50</span><button type="button" class="add-btn" data-name="Crispy Spring Rolls" data-price="6.50">Add</button></div>
+          </article>
+          <article class="card" data-category="starters">
+            <h3>Tomato Bruschetta</h3>
+            <p>Grilled sourdough, ripe tomatoes, basil and olive oil.</p>
+            <div class="card-foot"><span class="price">$7.00</span><button type="button" class="add-btn" data-name="Tomato Bruschetta" data-price="7.00">Add</button></div>
+          </article>
+          <article class="card" data-category="mains">
+            <h3>Smoky Veggie Burger</h3>
+            <p>House patty, cheddar, pickles and fries on the side.</p>
+            <div class="card-foot"><span class="price">$12.00</span><button type="button" class="add-btn" data-name="Smoky Veggie Burger" data-price="12.00">Add</button></div>
+          </article>
+          <article class="card" data-category="mains">
+            <h3>Creamy Mushroom Pasta</h3>
+            <p>Fresh tagliatelle, wild mushrooms and parmesan.</p>
+            <div class="card-foot"><span class="price">$13.50</span><button type="button" class="add-btn" data-name="Creamy Mushroom Pasta" data-price="13.50">Add</button></div>
+          </article>
+          <article class="card" data-category="desserts">
+            <h3>Chocolate Lava Cake</h3>
+            <p>Warm centre, vanilla ice cream.</p>
+            <div class="card-foot"><span class="price">$8.00</span><button type="button" class="add-btn" data-name="Chocolate Lava Cake" data-price="8.00">Add</button></div>
+          </article>
+          <article class="card" data-category="desserts">
+            <h3>Mango Cheesecake</h3>
+            <p>Silky cheesecake with a fresh mango glaze.</p>
+            <div class="card-foot"><span class="price">$7.50</span><button type="button" class="add-btn" data-name="Mango Cheesecake" data-price="7.50">Add</button></div>
+          </article>
+        </div>
+        <aside id="cart-panel" class="cart-panel" hidden>
+          <h3>Your order</h3>
+          <ul id="cart-items" class="cart-items"></ul>
+          <p class="cart-total">Total: $<span id="cart-total">0.00</span></p>
+          <button type="button" id="cart-clear" class="btn btn-small">Clear order</button>
+        </aside>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="container">
