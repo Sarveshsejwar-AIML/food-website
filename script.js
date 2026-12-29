@@ -100,9 +100,37 @@ function initReservation() {
 }
 
 
+// Day 19: dark mode toggle remembered in localStorage
+function initTheme() {
+  var button = document.getElementById('theme-toggle');
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('tb-theme'); } catch (e) { saved = null; }
+  if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    saved = 'dark';
+  }
+  function apply(theme) {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    if (button) button.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+  apply(saved === 'dark' ? 'dark' : 'light');
+  if (!button) return;
+  button.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem('tb-theme', next); } catch (e) { /* storage unavailable */ }
+  });
+}
+
+
 document.addEventListener("DOMContentLoaded", function () {
   initNav();
   initMenuFilter();
   initScroll();
   initReservation();
+  initTheme();
 });
